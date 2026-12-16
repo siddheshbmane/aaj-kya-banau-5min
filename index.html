@@ -25,11 +25,11 @@
       <h1>Aaj Kya Banau?</h1>
       <p>5-min wala · No-cook · Tasty Indian</p>
     </div>
+    <button type="button" class="appbar-info" id="infoBtn" aria-haspopup="dialog" aria-label="Info — kaise chalega?">ⓘ</button>
     <button type="button" class="appbar-fav" id="appbarFav" aria-label="Favourites dekho">❤️</button>
   </header>
 
-  <p class="hero-sub">Ghar mein jo hai, tap karo. Spices aur bottled sauces ki tension nahi — wo <strong>ON</strong> hain. Hum tumhe aaj ke <strong>3 best</strong> naam denge, list bhar ke nahi.</p>
-  <p id="gymBanner" class="gym-banner" hidden>🏋️ <strong>Aaj gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain. Tension-free.</p>
+  <p id="gymBanner" class="gym-banner" hidden>🏋️ <strong>Aaj gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain.</p>
 
   <!-- Step 1: diet -->
   <section aria-labelledby="dietHeading" class="panel" id="dietPanel">
@@ -39,13 +39,11 @@
       <button type="button" class="diet-btn" data-diet="egg" aria-pressed="false">🥚 Egg</button>
       <button type="button" class="diet-btn" data-diet="nonveg" aria-pressed="false">🍗 Non-Veg</button>
     </div>
-    <p class="hint">Egg mode mein veg bhi dikhega. Non-veg mein sirf pehle se paka hua chicken (leftover) use hota hai — kachcha meat 5-min no-cook nahi hota.</p>
   </section>
 
   <!-- Step 2: ingredients -->
   <section aria-labelledby="ingHeading" class="panel" id="ingredientsPanel">
     <h2 id="ingHeading" class="step-title"><span class="step-no">2</span> Ghar mein abhi kya hai?</h2>
-    <p class="hint">Jo hai, usi par tap karo. Boiled / leftover hai toh wahi tap karo (jaise “Chana (boiled)”, “Anda (boiled)”).</p>
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">🔍</span>
       <input id="ingSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -101,11 +99,36 @@
   </section>
 
   <footer class="foot">
-    <p>Sirf tumhare phone mein save hota hai — koi account, koi login nahi. Kal wahi sabzi bachi ho toh “Saaf karo” karke nayi tap kar lena.</p>
-    <p class="foot-small">Recipes: bina aag / 5-min assembly wali Indian chaat-style dishes. “Boiled / leftover” likha hai toh wahi use karo.</p>
+    <p>Details ke liye upar wala <strong>ⓘ info button</strong> dabao.</p>
   </footer>
 
 </main>
+
+<!-- Info sheet: extra details live here, not on the main screen -->
+<div id="infoOverlay" class="sheet-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="sheet-head">
+      <h2 id="infoTitle">ⓘ Kaise chalega?</h2>
+      <button type="button" id="infoClose" class="sheet-close" aria-label="Info band karo">✕</button>
+    </div>
+    <div class="sheet-body">
+      <h3>Bas 3 step</h3>
+      <p><strong>1.</strong> Veg / Egg / Non-Veg chuno. <strong>2.</strong> Ghar mein abhi jo hai tap karo — ya upar search mein likho (`tamatar`, `onion`, `dahi`, `anda`, `curd`…). <strong>3.</strong> Neeche “Aaj ke liye best” mein 3 naam milenge — sabse upar wala banao, bas.</p>
+      <h3>Spices aur sauces ki tension nahi</h3>
+      <p>Namak, chaat masala, bhuna jeera, lal mirch, garam masala, kala namak, amchur, cheeni, oil/ghee, hari-imli chutney, mayo, ketchup, schezwan — ye sab <strong>ON</strong> maane jate hain. Tumhe sirf sabzi, fruit, dahi-paneer, anda/chicken ya crunch tap karna hai. Agar koi dabba khaali ho toh neeche <strong>Kitchen</strong> tab mein usko OFF kar do — hum yaad rakhenge.</p>
+      <h3>“Boiled / leftover” matlab?</h3>
+      <p>Chana, matar, rajma, aloo, corn, anda — ye pehle se boiled/ready ho toh hi tap karo. Chicken sirf <strong>pehle se paka hua leftover</strong> chalega; kachcha meat 5-min no-cook recipe mein kabhi nahi aata (safe nahi hota).</p>
+      <h3>Veg / Egg / Non-Veg</h3>
+      <p>Veg mein sirf veg recipes. Egg mein veg + egg recipes. Non-Veg mein teeno — lekin non-veg mein bhi sirf boiled egg ya paka hua leftover chicken wali chaat/sandwich recipes hain.</p>
+      <h3>Kal wahi sabzi bachi ho toh?</h3>
+      <p>“Select hai” wali tray mein ✕ dabao ya “Saaf karo” — nayi tap kar lo. Jo dish kal banayi thi (“Ye banaya” dabayi thi) woh aaj upar nahi dikhegi.</p>
+      <h3>Privacy</h3>
+      <p>Ye sab sirf tumhare phone ke browser mein save hota hai. Koi account, koi login, koi data bahar nahi jata.</p>
+      <h3>Recipes</h3>
+      <p>Bina aag (no-cook) ya 5-min assembly wali tasty Indian chaat-style dishes — bhel, dahi chana chaat, sprouts chaat, paneer chaat, egg chaat… Diet wala boring khana nahi.</p>
+    </div>
+  </div>
+</div>
 
 <!-- Bottom tab bar (app feel, thumb zone) -->
 <nav class="tabbar" aria-label="App sections">

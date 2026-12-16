@@ -124,7 +124,8 @@
     if (!items.length) return;
     var block = el("div", "group-block");
     block.appendChild(el("h3", "group-title", g.label));
-    block.appendChild(el("p", "group-hint", g.hint));
+    // group hint text intentionally not shown on main screen (keeps scrolling low);
+    // the explanation lives in the ⓘ info sheet.
     var wrap = el("div", "chips");
     var blockChips = [];
     groupBlocks.push({ wrap: block, chips: blockChips });
@@ -516,6 +517,33 @@
     }, { rootMargin: "-40% 0px -55% 0px" });
     watched.forEach(function (w) { spy.observe(document.getElementById(w.id)); });
   }
+
+  /* ---------- Info sheet (ⓘ) ---------- */
+  var infoOverlay = document.getElementById("infoOverlay");
+  var infoBtn = document.getElementById("infoBtn");
+  var infoClose = document.getElementById("infoClose");
+  var lastFocused = null;
+  function openInfo() {
+    if (!infoOverlay) return;
+    lastFocused = document.activeElement;
+    infoOverlay.hidden = false;
+    if (infoClose) infoClose.focus();
+  }
+  function closeInfo() {
+    if (!infoOverlay) return;
+    infoOverlay.hidden = true;
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  if (infoBtn) infoBtn.addEventListener("click", openInfo);
+  if (infoClose) infoClose.addEventListener("click", closeInfo);
+  if (infoOverlay) {
+    infoOverlay.addEventListener("click", function (e) {
+      if (e.target === infoOverlay) closeInfo();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && infoOverlay && !infoOverlay.hidden) closeInfo();
+  });
 
   /* ---------- Init ---------- */
   renderDiet();
