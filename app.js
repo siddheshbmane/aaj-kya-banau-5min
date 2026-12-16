@@ -151,12 +151,24 @@
   });
 
   var selCount = document.getElementById("selCount");
+  var activeView = "view-home";
+  function updateCtaBar() {
+    var wrap = document.getElementById("ctaWrap");
+    var btn = document.getElementById("findBtn");
+    if (!wrap || !btn) return;
+    var n = state.selected.size;
+    wrap.hidden = !(activeView === "view-home" && n > 0);
+    if (n > 0) {
+      btn.textContent = n + (n === 1 ? " cheez select hai" : " cheezein select hain") + " — recipes dekho ↓";
+    }
+  }
   function updateSelBar() {
     var n = state.selected.size;
     selCount.textContent = n === 0
       ? "Abhi kuch select nahi kiya"
       : n + (n === 1 ? " cheez select ki" : " cheezein select ki") + " — neeche best naam ready hain";
     renderSelectedTray();
+    updateCtaBar();
   }
 
   /* Selected tray: everything she picked, visible at the top, tap ✕ to remove */
@@ -309,9 +321,31 @@
     return p;
   }
 
+  function visualFor(r) {
+    var id = r.id;
+    if (id.indexOf("egg") >= 0) return { emoji: "🍳", bg: "#fff3b0" };
+    if (id.indexOf("chicken") >= 0) return { emoji: "🍗", bg: "#fde3d3" };
+    if (id.indexOf("fruit") >= 0 || id.indexOf("anaar") >= 0) return { emoji: "🍎", bg: "#ffe3ec" };
+    if (id.indexOf("sandwich") >= 0 || id.indexOf("roll") >= 0 || id.indexOf("bread") >= 0) return { emoji: "🥪", bg: "#ffedc9" };
+    if (id.indexOf("dahi") >= 0 || id.indexOf("raita") >= 0 || id.indexOf("rice") >= 0) return { emoji: "🥣", bg: "#e2f3e5" };
+    if (id.indexOf("corn") >= 0) return { emoji: "🌽", bg: "#fff0b8" };
+    if (id.indexOf("paneer") >= 0) return { emoji: "🧀", bg: "#ffe9c9" };
+    if (id.indexOf("sprouts") >= 0) return { emoji: "🥗", bg: "#e4f5dc" };
+    return { emoji: "🥙", bg: "#ffe9b8" };
+  }
+
   function buildCard(ev, kind) {
     var r = ev.recipe;
     var card = el("article", "card diet-" + r.diet + (kind === "almost" ? " almost" : ""));
+
+    var visual = visualFor(r);
+    var media = el("div", "dish-media");
+    media.style.background = visual.bg;
+    var dishEmoji = el("span", "dish-emoji", visual.emoji);
+    dishEmoji.setAttribute("aria-hidden", "true");
+    media.appendChild(dishEmoji);
+    media.appendChild(el("span", "dish-time", r.mins + " min"));
+    card.appendChild(media);
 
     var head = el("div", "card-head");
     var titleWrap = el("div");
@@ -471,14 +505,32 @@
     });
   }
 
-  /* ---------- CTA ---------- */
+  /* ---------- CTA: open Results as its own screen ---------- */
   document.getElementById("findBtn").addEventListener("click", function () {
-    renderResults();
-    document.querySelector(".results-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!state.selected.size) return;
+    showView("view-results");
   });
 
   /* ---------- Bottom tab bar + app bar heart (mobile app feel) ---------- */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  function showView(id) {
+    var views = ["view-home", "view-kitchen", "view-favs", "view-results"];
+    if (views.indexOf(id) < 0) id = "view-home";
+    activeView = id;
+    views.forEach(function (v) {
+      var viewEl = document.getElementById(v);
+      if (viewEl) viewEl.hidden = v !== id;
+    });
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute("data-target") === id;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    updateCtaBar();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (id === "view-results") renderResults();
+  }
   function setActiveTab(btn) {
     tabBtns.forEach(function (b) {
       var on = b === btn;
@@ -486,39 +538,19 @@
       if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
   }
-  function goTo(id, btn) {
-    var target = document.getElementById(id);
-    if (!target) return;
-    if (btn) setActiveTab(btn);
-    if (id === "favSection" && favSection.hidden && favEmpty) target = favEmpty;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  function goTo(id) { showView(id); }
   tabBtns.forEach(function (b) {
     b.addEventListener("click", function () { goTo(b.getAttribute("data-target"), b); });
   });
   var appbarFav = document.getElementById("appbarFav");
   if (appbarFav) {
     appbarFav.addEventListener("click", function () {
-      var favBtn = tabBtns.filter(function (b) { return b.getAttribute("data-target") === "favSection"; })[0];
-      goTo("favSection", favBtn || null);
+      goTo("view-favs");
     });
   }
-  // Highlight whichever section is mostly on screen while scrolling
-  if ("IntersectionObserver" in window) {
-    var watched = [
-      { id: "top", btn: tabBtns[0] },
-      { id: "kitchenPanel", btn: tabBtns[1] },
-      { id: "favSection", btn: tabBtns[2] },
-      { id: "favEmpty", btn: tabBtns[2] }
-    ].filter(function (w) { return w.btn && document.getElementById(w.id); });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var w = watched.filter(function (x) { return x.id === en.target.id; })[0];
-        if (w) setActiveTab(w.btn);
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    watched.forEach(function (w) { spy.observe(document.getElementById(w.id)); });
+  var backBtn = document.getElementById("backBtn");
+  if (backBtn) {
+    backBtn.addEventListener("click", function () { showView("view-home"); });
   }
 
   /* ---------- Info sheet (ⓘ) ---------- */
@@ -562,6 +594,7 @@
 
   /* ---------- Init ---------- */
   renderDiet();
+  showView("view-home");
   updateSelBar();
   // fresh start for first-time visitors: pre-select nothing, show guidance;
   // returning visitors get their saved kitchen back automatically.

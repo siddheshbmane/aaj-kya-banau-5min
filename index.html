@@ -32,6 +32,8 @@
     <button type="button" class="appbar-fav" id="appbarFav" aria-label="Favourites dekho"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>
   </header>
 
+  <!-- HOME VIEW -->
+  <div class="view" id="view-home" role="tabpanel" aria-labelledby="tab-home">
   <p id="gymBanner" class="gym-banner" hidden><strong>Aaj gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain.</p>
 
   <!-- Step 1: diet -->
@@ -72,26 +74,33 @@
     </div>
   </section>
 
-  <!-- Pantry assumed ON -->
-  <section class="panel pantry-panel" aria-labelledby="pantryHeading" id="kitchenPanel">
-    <details id="pantryDetails">
-      <summary id="pantryHeading">Spices &amp; bottled sauces — ye hamesha ON hai</summary>
-      <p class="hint">Dabba khaali ho toh usko OFF kar do, hum yaad rakhenge. Dobara ON karna mat bhoolna jab naya le aao.</p>
-      <div id="pantryList" class="pantry-grid"></div>
-    </details>
+  <footer class="foot">
+    <p>Details ke liye upar wala <strong>info button</strong> dabao.</p>
+  </footer>
+  </div><!-- /view-home -->
+
+  <!-- KITCHEN VIEW: pantry assumed ON -->
+  <section class="panel pantry-panel view" aria-labelledby="pantryHeading" id="view-kitchen" role="tabpanel" hidden>
+    <h2 id="pantryHeading" class="step-title">Spices &amp; bottled sauces</h2>
+    <p class="hint">Ye sab <strong>ON</strong> maane jate hain — tumhe spices tap karne ki zaroorat nahi. Dabba khaali ho toh OFF kar do, hum yaad rakhenge. Naya dabba aaye toh wapas ON kar dena.</p>
+    <div id="pantryList" class="pantry-grid kitchen-list"></div>
   </section>
 
-  <div class="cta-wrap">
-    <button type="button" id="findBtn" class="cta-btn">Aaj Kya Banau? ↓</button>
+  <!-- Floating selected bar (delivery-app pattern): shows only when something is selected on Home -->
+  <div class="cta-wrap" id="ctaWrap" hidden>
+    <button type="button" id="findBtn" class="cta-btn">Recipes dekho ↓</button>
   </div>
 
-  <!-- Results -->
-  <section aria-labelledby="resultsHeading" class="panel results-panel" id="resultsPanel">
-    <h2 id="resultsHeading" class="step-title"><span class="step-no">3</span> Aaj ke liye best</h2>
+  <!-- RESULTS VIEW -->
+  <section aria-labelledby="resultsHeading" class="panel results-panel view" id="view-results" role="tabpanel" hidden>
+    <button type="button" id="backBtn" class="back-btn">‹ Peeche — ingredients</button>
+    <h2 id="resultsHeading" class="step-title">Aaj ke liye best</h2>
     <p id="madeMsg" class="made-msg" role="status" hidden></p>
     <div id="results" aria-live="polite"></div>
   </section>
 
+  <!-- FAVOURITES VIEW -->
+  <div class="view" id="view-favs" role="tabpanel" aria-labelledby="tab-favs" hidden>
   <section id="favSection" class="panel" aria-labelledby="favHeading" hidden>
     <h2 id="favHeading" class="step-title">Tumhari favourites</h2>
     <div id="favList"></div>
@@ -102,9 +111,7 @@
     <p class="hint" style="margin:0">Koi recipe pasand aaye toh uske upar wala heart (dil) dabao — woh yahan save ho jayegi, kal dhundna nahi padega.</p>
   </section>
 
-  <footer class="foot">
-    <p>Details ke liye upar wala <strong>ⓘ info button</strong> dabao.</p>
-  </footer>
+  </div><!-- /view-favs -->
 
 </main>
 
@@ -135,14 +142,14 @@
 </div>
 
 <!-- Bottom tab bar (app feel, thumb zone) -->
-<nav class="tabbar" aria-label="App sections">
-  <button type="button" class="tab-btn is-active" data-target="top" aria-current="true">
+<nav class="tabbar" aria-label="App sections" role="tablist">
+  <button type="button" class="tab-btn is-active" id="tab-home" role="tab" aria-controls="view-home" aria-selected="true" data-target="view-home">
     <svg class="svg-icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><path d="M4.5 12a7.5 7.5 0 0 0 15 0"/><path d="M8 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M12 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M16 8.5c0-1.3 1.1-1.5 1.1-2.8"/></svg><span>Aaj Kya</span>
   </button>
-  <button type="button" class="tab-btn" data-target="kitchenPanel">
+  <button type="button" class="tab-btn" id="tab-kitchen" role="tab" aria-controls="view-kitchen" aria-selected="false" data-target="view-kitchen">
     <svg class="svg-icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><path d="M8 3v2.5L7.2 7v12a2 2 0 0 0 2 2h5.6a2 2 0 0 0 2-2V7L16 5.5V3"/><path d="M7.2 13h9.6"/></svg><span>Kitchen</span>
   </button>
-  <button type="button" class="tab-btn" data-target="favSection">
+  <button type="button" class="tab-btn" id="tab-favs" role="tab" aria-controls="view-favs" aria-selected="false" data-target="view-favs">
     <svg class="svg-icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg><span>Favourites</span>
   </button>
 </nav>
