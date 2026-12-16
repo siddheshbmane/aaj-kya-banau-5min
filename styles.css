@@ -40,7 +40,7 @@ body {
   margin: 0 auto;
   min-height: 100dvh;
   background: var(--cream);
-  padding: 0 16px calc(var(--tabh) + 118px + env(safe-area-inset-bottom, 0px));
+  padding: 0 16px calc(var(--tabh) + 56px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 0 0 1px rgba(120, 85, 30, 0.14), 0 12px 40px rgba(90, 60, 10, 0.18);
 }
 @media (max-width: 460px) {
@@ -70,17 +70,6 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .appbar-info { color: var(--green); font-weight: 900; font-size: 21px; }
-.view[hidden] { display: none !important; }
-@keyframes view-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.view { animation: view-in 0.18s ease-out; }
-.back-btn {
-  display: inline-flex; align-items: center; min-height: 44px;
-  background: transparent; border: 0; padding: 4px 6px 4px 0; margin: 0 0 6px -4px;
-  font-family: inherit; font-size: 16px; font-weight: 800; color: var(--red); cursor: pointer;
-}
 .hero-sub { margin: 0 0 4px; color: var(--muted); font-size: 15.5px; }
 .hero-sub strong { color: var(--ink); }
 .gym-banner {
@@ -154,12 +143,9 @@ body {
 
 /* Search (maximum simplicity: type -> matching chips only) */
 .search-wrap {
-  /* Sticky under the app bar while she scrolls the chips (real-app search pattern) */
-  position: sticky; top: 64px; z-index: 6;
   display: flex; align-items: center; gap: 8px;
   background: var(--cream); border: 2px solid var(--line); border-radius: 16px;
   padding: 0 8px 0 13px; min-height: 52px; margin: 0 0 8px;
-  box-shadow: 0 6px 16px rgba(110, 75, 20, 0.08);
 }
 .search-wrap:focus-within {
   border-color: var(--turmeric);
@@ -210,43 +196,19 @@ body {
 }
 .pantry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 6px; }
 .pantry-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px;
-  font-size: 15.5px; font-weight: 600; cursor: pointer; padding: 6px 10px;
+  display: flex; align-items: center; gap: 10px; min-height: 50px;
+  font-size: 15.5px; font-weight: 600; cursor: pointer; padding: 6px 8px;
   border-radius: 12px;
 }
-.pantry-item > span { flex: 1 1 auto; order: 1; }
-.pantry-item input {
-  appearance: none; -webkit-appearance: none; order: 2;
-  width: 52px; height: 32px; border-radius: 999px; flex: 0 0 auto;
-  background: #d8c6a8; position: relative; transition: background-color 0.15s ease; cursor: pointer;
-}
-.pantry-item input::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px;
-  border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(42, 28, 16, 0.35);
-  transition: transform 0.15s ease;
-}
-.pantry-item input:checked { background: var(--green); }
-.pantry-item input:checked::after { transform: translateX(20px); }
-.pantry-item input:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
-.kitchen-list { grid-template-columns: 1fr; }
+.pantry-item input { width: 26px; height: 26px; flex: 0 0 auto; accent-color: var(--green); }
 .pantry-item .sub { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .pantry-item input:not(:checked) + span { color: var(--muted); text-decoration: line-through; }
 .pantry-item:has(input:checked) { background: var(--green-bg); }
 
-/* Floating "selected -> recipes" bar (delivery-app pattern).
-   Fixed above the tab bar, only on Home and only when something is selected.
-   Content scrolls underneath it; .wrap has extra bottom padding for clearance. */
-@keyframes cta-in {
-  from { opacity: 0; transform: translate(-50%, 12px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-.cta-wrap {
-  position: fixed; left: 50%; transform: translateX(-50%); z-index: 35;
-  bottom: calc(var(--tabh) + 10px + env(safe-area-inset-bottom, 0px));
-  width: min(var(--appw), 100%); padding: 0 16px;
-  animation: cta-in 0.18s ease-out;
-}
-.cta-wrap[hidden] { display: none !important; }
+/* CTA button in normal flow (results already update live as she taps;
+   this button simply scrolls down to them). Not sticky/floating so it
+   never covers the ingredient chips she needs to tap. */
+.cta-wrap { margin-top: 14px; }
 .cta-btn {
   width: 100%; min-height: 54px; border: 0; border-radius: 18px; cursor: pointer;
   background: var(--red); color: #fff; font-size: 19px; font-weight: 900;
@@ -269,21 +231,6 @@ body {
 .card.diet-veg { border-left: 4px solid var(--green); }
 .card.diet-egg { border-left: 4px solid #e3a008; }
 .card.diet-nonveg { border-left: 4px solid var(--red); }
-.dish-media {
-  position: relative; height: 112px; border-radius: 14px; margin-bottom: 12px;
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
-}
-.dish-media::after {
-  content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(42, 28, 16, 0.07) 1.4px, transparent 1.4px);
-  background-size: 16px 16px;
-}
-.dish-emoji { font-size: 72px; line-height: 1; filter: drop-shadow(0 4px 8px rgba(42, 28, 16, 0.25)); position: relative; z-index: 1; }
-.dish-time {
-  position: absolute; left: 10px; bottom: 10px; z-index: 1;
-  background: var(--ink); color: var(--cream); font-size: 12.5px; font-weight: 800;
-  padding: 4px 10px; border-radius: 999px; letter-spacing: 0.03em;
-}
 .card-head { display: flex; align-items: flex-start; gap: 10px; }
 .card-head > div { flex: 1 1 auto; min-width: 0; }
 .card h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 20px; line-height: 1.25; }
@@ -419,6 +366,5 @@ button:focus-visible, summary:focus-visible, .chip:focus-visible, .tab-btn:focus
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .chip, .diet-btn { transition: none; }
-  .sheet, .view, .cta-wrap { animation: none; }
-  .pantry-item input, .pantry-item input::after { transition: none; }
+  .sheet { animation: none; }
 }
