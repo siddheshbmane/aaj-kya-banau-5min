@@ -2,7 +2,7 @@
   --cream: #fff7ea;
   --card: #ffffff;
   --ink: #2a1c10;
-  --muted: #6f5b45;
+  --muted: #66503a;
   --line: #ecd9b8;
   --green: #14713f;
   --green-bg: #e3f3e8;
@@ -16,6 +16,12 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+button, summary { cursor: pointer; }
+.svg-icon { width: 22px; height: 22px; display: block; flex: 0 0 auto; }
 body {
   margin: 0;
   /* soft warm backdrop on desktop; on a phone the app column fills the screen */
@@ -23,9 +29,9 @@ body {
   background-image: radial-gradient(#e2cda3 1.4px, transparent 1.4px);
   background-size: 22px 22px;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
 }
 /* The app column: full-bleed on phone, centred phone-like column on desktop */
@@ -51,12 +57,12 @@ body {
   border-bottom: 1.5px solid var(--line);
 }
 .appbar-logo {
-  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px;
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; color: #fff;
   background: var(--red); display: flex; align-items: center; justify-content: center;
   font-size: 23px; box-shadow: 0 4px 12px rgba(188, 51, 36, 0.35);
 }
 .appbar-text { flex: 1 1 auto; min-width: 0; }
-.appbar-text h1 { margin: 0; font-size: 20px; line-height: 1.15; letter-spacing: -0.3px; white-space: nowrap; }
+.appbar-text h1 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .appbar-text p { margin: 1px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .appbar-fav, .appbar-info {
   flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
@@ -92,11 +98,15 @@ body {
   min-height: 48px; border-radius: 16px; border: 2px solid var(--line);
   background: #fff; color: var(--ink); font-size: 16px; font-weight: 800;
   cursor: pointer; padding: 10px 4px; font-family: inherit; white-space: nowrap;
-  transition: transform 0.08s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 .diet-btn:active { transform: scale(0.97); }
 .diet-btn[data-diet="veg"][aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(20, 113, 63, 0.3); }
-.diet-btn[data-diet="egg"][aria-pressed="true"] { background: var(--turmeric); border-color: var(--turmeric); color: #fff; box-shadow: 0 4px 14px rgba(217, 142, 4, 0.3); }
+.diet-btn[data-diet="egg"][aria-pressed="true"] { background: #e3a008; border-color: #9c6d00; color: var(--ink); box-shadow: 0 4px 14px rgba(217, 142, 4, 0.35); }
+.diet-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; border: 2px solid rgba(42, 28, 16, 0.35); }
+.dot-veg { background: #1a9e4b; }
+.dot-egg { background: #f2b705; }
+.dot-nonveg { background: var(--red); }
 .diet-btn[data-diet="nonveg"][aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(188, 51, 36, 0.3); }
 
 /* Ingredient chips */
@@ -109,7 +119,7 @@ body {
   border: 2px solid var(--line); background: #fff; color: var(--ink);
   font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
   display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
-  transition: transform 0.08s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 .chip:active { transform: scale(0.96); }
 .chip .sub { font-size: 11.5px; font-weight: 500; color: var(--muted); }
@@ -142,13 +152,14 @@ body {
   box-shadow: 0 0 0 4px rgba(217, 142, 4, 0.18);
   background: #fff;
 }
-.search-icon { font-size: 18px; flex: 0 0 auto; }
+.search-icon { flex: 0 0 auto; color: var(--muted); display: flex; }
+.search-icon .svg-icon { width: 20px; height: 20px; }
 #ingSearch {
   flex: 1 1 auto; min-width: 0; min-height: 48px;
   border: 0; outline: none; background: transparent;
   font-family: inherit; font-size: 16px; color: var(--ink);
 }
-#ingSearch::placeholder { color: #a68d68; }
+#ingSearch::placeholder { color: #7d684c; }
 .search-clear {
   flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
   border: 1.5px solid var(--line); background: #fff; color: var(--red);
@@ -164,7 +175,7 @@ body {
 .tray-label { font-size: 14px; font-weight: 900; color: var(--green); }
 .tray-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .tray-chip {
-  min-height: 40px; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  min-height: 44px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
   border: 1.5px solid var(--green); background: #fff; color: var(--ink);
   font-family: inherit; font-size: 14px; font-weight: 700;
 }
@@ -192,6 +203,7 @@ body {
 .pantry-item input { width: 26px; height: 26px; flex: 0 0 auto; accent-color: var(--green); }
 .pantry-item .sub { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .pantry-item input:not(:checked) + span { color: var(--muted); text-decoration: line-through; }
+.pantry-item:has(input:checked) { background: var(--green-bg); }
 
 /* CTA button in normal flow (results already update live as she taps;
    this button simply scrolls down to them). Not sticky/floating so it
@@ -216,15 +228,20 @@ body {
   box-shadow: 0 3px 12px rgba(110, 75, 20, 0.08);
 }
 .card.almost { border-style: dashed; background: #fff; box-shadow: none; }
+.card.diet-veg { border-left: 4px solid var(--green); }
+.card.diet-egg { border-left: 4px solid #e3a008; }
+.card.diet-nonveg { border-left: 4px solid var(--red); }
 .card-head { display: flex; align-items: flex-start; gap: 10px; }
 .card-head > div { flex: 1 1 auto; min-width: 0; }
-.card h3 { margin: 0; font-size: 19px; line-height: 1.25; }
+.card h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 20px; line-height: 1.25; }
 .card .sub-line { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 .fav-btn {
   flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
   border: 2px solid var(--line); background: #fff; font-size: 20px;
-  cursor: pointer; color: #b9a888; line-height: 1;
+  cursor: pointer; color: #8a7355; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
 }
+.fav-btn .svg-icon { width: 21px; height: 21px; }
 .fav-btn.favd { color: var(--red); border-color: var(--red); background: var(--red-bg); }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0; }
 .badge {
@@ -278,6 +295,10 @@ body {
 .foot-small { font-size: 13px; }
 
 /* ---------- Info bottom sheet ---------- */
+@keyframes sheet-in {
+  from { transform: translateY(26px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
 .sheet-overlay {
   position: fixed; inset: 0; z-index: 60;
   background: rgba(42, 28, 16, 0.48);
@@ -291,6 +312,7 @@ body {
   border-radius: 24px 24px 0 0;
   padding: 0 18px calc(20px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -8px 30px rgba(42, 28, 16, 0.25);
+  animation: sheet-in 0.18s ease-out;
 }
 .sheet-head {
   position: sticky; top: 0; z-index: 1;
@@ -298,7 +320,7 @@ body {
   background: var(--cream); padding: 14px 0 10px;
   border-bottom: 1.5px solid var(--line);
 }
-.sheet-head h2 { margin: 0; font-size: 20px; }
+.sheet-head h2 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 21px; font-weight: 700; }
 .sheet-close {
   flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
   border: 1.5px solid var(--line); background: #fff; color: var(--red);
@@ -327,7 +349,7 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   position: relative;
 }
-.tab-btn .tab-icon { font-size: 23px; line-height: 1; }
+.tab-btn .tab-icon { width: 24px; height: 24px; }
 .tab-btn.is-active { color: var(--red); }
 .tab-btn.is-active::before {
   content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
@@ -344,4 +366,5 @@ button:focus-visible, summary:focus-visible, .chip:focus-visible, .tab-btn:focus
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .chip, .diet-btn { transition: none; }
+  .sheet { animation: none; }
 }

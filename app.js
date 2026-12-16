@@ -254,6 +254,8 @@
     var label = el("label", "pantry-item");
     var cb = document.createElement("input");
     cb.type = "checkbox";
+    cb.id = "pantry-" + p.id;
+    label.setAttribute("for", cb.id);
     cb.checked = state.pantryOn.has(p.id);
     cb.setAttribute("aria-label", p.label + " (" + p.sub + ")");
     cb.addEventListener("change", function () {
@@ -288,7 +290,7 @@
       if (hit.length) have.push(hit.map(function (id) { return DATA.labelOf(id); }).join(" + "));
     });
     var p = el("p", "has-line");
-    var s = el("strong", null, "✅ Tumhare paas hai: ");
+    var s = el("strong", null, "✓ Tumhare paas hai: ");
     p.appendChild(s);
     p.appendChild(el("span", null, have.length ? have.join(", ") + "  (+ spices/sauces ON)" : "spices/sauces ON"));
     return p;
@@ -309,7 +311,7 @@
 
   function buildCard(ev, kind) {
     var r = ev.recipe;
-    var card = el("article", "card" + (kind === "almost" ? " almost" : ""));
+    var card = el("article", "card diet-" + r.diet + (kind === "almost" ? " almost" : ""));
 
     var head = el("div", "card-head");
     var titleWrap = el("div");
@@ -317,7 +319,8 @@
     titleWrap.appendChild(el("p", "sub-line", r.sub));
     head.appendChild(titleWrap);
 
-    var fav = el("button", "fav-btn" + (state.favs.has(r.id) ? " favd" : ""), state.favs.has(r.id) ? "♥" : "♡");
+    var fav = el("button", "fav-btn" + (state.favs.has(r.id) ? " favd" : ""));
+    fav.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>';
     fav.type = "button";
     fav.setAttribute("data-fav", r.id);
     fav.setAttribute("aria-label", (state.favs.has(r.id) ? "Favourite se hatao: " : "Favourite banao: ") + r.name);
@@ -326,11 +329,11 @@
     card.appendChild(head);
 
     var badges = el("div", "badges");
-    badges.appendChild(el("span", "badge", "⏱ " + r.mins + " min"));
+    badges.appendChild(el("span", "badge", r.mins + " min"));
     badges.appendChild(el("span", "badge", r.mode));
-    var dietNames = { veg: "🟢 Veg", egg: "🥚 Egg", nonveg: "🍗 Non-Veg" };
+    var dietNames = { veg: "Veg", egg: "Egg", nonveg: "Non-Veg" };
     badges.appendChild(el("span", "badge diet-" + r.diet, dietNames[r.diet] || r.diet));
-    badges.appendChild(el("span", "badge", "👥 2 log"));
+    badges.appendChild(el("span", "badge", "2 log"));
     card.appendChild(badges);
 
     if (ev.exact) card.appendChild(hasLine(ev));
@@ -349,7 +352,7 @@
     r.steps.forEach(function (s) { ol.appendChild(el("li", null, s)); });
     body.appendChild(ol);
     var tip = el("p", "tip");
-    tip.appendChild(el("strong", null, "💡 Tasty tip: "));
+    tip.appendChild(el("strong", null, "Tasty tip: "));
     tip.appendChild(el("span", null, r.tip));
     body.appendChild(tip);
     card.appendChild(body);
@@ -366,7 +369,7 @@
 
   function emptyState() {
     var box = el("div", "empty");
-    box.appendChild(el("p", "big", "👆"));
+    box.appendChild(el("p", "big", "↑"));
     box.appendChild(el("p", null, "Pehle upar tap karo — ghar mein abhi kya hai?"));
     var p2 = el("p", null, "Spices ki tension nahi hai, wo ON hain. Sirf sabzi, fruit, dahi/paneer, anda/chicken ya crunch tap karo — phir 3 best naam yahin milenge.");
     box.appendChild(p2);
@@ -389,14 +392,14 @@
 
     var exactTop = res.exact.slice(0, 3);
     if (exactTop.length) {
-      resultsEl.appendChild(el("h3", "section-label", "✅ Abhi banao — sab hai tumhare paas"));
+      resultsEl.appendChild(el("h3", "section-label", "Abhi banao — sab hai tumhare paas"));
       resultsEl.appendChild(el("p", "section-note", "Ye teeno tumhari select ki gayi cheezon + ON spices/sauces se ban jayenge. Bina shopping ke."));
       exactTop.forEach(function (ev) { resultsEl.appendChild(buildCard(ev, "exact")); });
     }
 
     var almostTop = res.almost.slice(0, 3);
     if (almostTop.length) {
-      resultsEl.appendChild(el("h3", "section-label", "🛒 1 cheez kam hai — thoda adjust?"));
+      resultsEl.appendChild(el("h3", "section-label", "1 cheez kam hai — thoda adjust?"));
       resultsEl.appendChild(el("p", "section-note", "Ye bhi tasty honge, bas upar likhi cheez kam hai. Bina uske mat banao, taste kharab hoga."));
       almostTop.forEach(function (ev) { resultsEl.appendChild(buildCard(ev, "almost")); });
     }
@@ -527,11 +530,15 @@
     if (!infoOverlay) return;
     lastFocused = document.activeElement;
     infoOverlay.hidden = false;
+    if (infoBtn) infoBtn.setAttribute("aria-expanded", "true");
+    document.documentElement.style.overflow = "hidden";
     if (infoClose) infoClose.focus();
   }
   function closeInfo() {
     if (!infoOverlay) return;
     infoOverlay.hidden = true;
+    if (infoBtn) infoBtn.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
   if (infoBtn) infoBtn.addEventListener("click", openInfo);
@@ -542,7 +549,15 @@
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && infoOverlay && !infoOverlay.hidden) closeInfo();
+    if (!infoOverlay || infoOverlay.hidden) return;
+    if (e.key === "Escape") { closeInfo(); return; }
+    if (e.key !== "Tab") return;
+    var focusables = infoOverlay.querySelectorAll("button, [href], input, [tabindex]:not([tabindex='-1'])");
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   /* ---------- Init ---------- */

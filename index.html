@@ -13,6 +13,9 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,32 +23,33 @@
 
   <!-- App bar -->
   <header class="appbar">
-    <div class="appbar-logo" aria-hidden="true">🍲</div>
+    <div class="appbar-logo" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/><path d="M4.5 12a7.5 7.5 0 0 0 15 0"/><path d="M8 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M12 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M16 8.5c0-1.3 1.1-1.5 1.1-2.8"/></svg></div>
     <div class="appbar-text">
       <h1>Aaj Kya Banau?</h1>
       <p>5-min · No-cook · Tasty Indian</p>
     </div>
-    <button type="button" class="appbar-info" id="infoBtn" aria-haspopup="dialog" aria-label="Info — kaise chalega?">ⓘ</button>
-    <button type="button" class="appbar-fav" id="appbarFav" aria-label="Favourites dekho">❤️</button>
+    <button type="button" class="appbar-info" id="infoBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Info — kaise chalega?"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button>
+    <button type="button" class="appbar-fav" id="appbarFav" aria-label="Favourites dekho"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>
   </header>
 
-  <p id="gymBanner" class="gym-banner" hidden>🏋️ <strong>Aaj gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain.</p>
+  <p id="gymBanner" class="gym-banner" hidden><strong>Aaj gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain.</p>
 
   <!-- Step 1: diet -->
   <section aria-labelledby="dietHeading" class="panel" id="dietPanel">
     <h2 id="dietHeading" class="step-title"><span class="step-no">1</span> Aaj veg hai ya non-veg?</h2>
     <div class="diet-row" role="group" aria-label="Veg, egg ya non-veg chuno">
-      <button type="button" class="diet-btn" data-diet="veg" aria-pressed="true">🟢 Veg</button>
-      <button type="button" class="diet-btn" data-diet="egg" aria-pressed="false">🥚 Egg</button>
-      <button type="button" class="diet-btn" data-diet="nonveg" aria-pressed="false">🍗 Non-Veg</button>
+      <button type="button" class="diet-btn" data-diet="veg" aria-pressed="true"><span class="diet-dot dot-veg" aria-hidden="true"></span>Veg</button>
+      <button type="button" class="diet-btn" data-diet="egg" aria-pressed="false"><span class="diet-dot dot-egg" aria-hidden="true"></span>Egg</button>
+      <button type="button" class="diet-btn" data-diet="nonveg" aria-pressed="false"><span class="diet-dot dot-nonveg" aria-hidden="true"></span>Non-Veg</button>
     </div>
   </section>
 
   <!-- Step 2: ingredients -->
   <section aria-labelledby="ingHeading" class="panel" id="ingredientsPanel">
     <h2 id="ingHeading" class="step-title"><span class="step-no">2</span> Ghar mein abhi kya hai?</h2>
+    <label class="sr-only" for="ingSearch">Ghar mein kya hai — search karo</label>
     <div class="search-wrap">
-      <span class="search-icon" aria-hidden="true">🔍</span>
+      <span class="search-icon" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
       <input id="ingSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
              placeholder="Search karo — tamatar, dahi, anda…"
              aria-label="Kitchen mein kya hai search karo, jaise tamatar, onion, dahi ya anda">
@@ -58,7 +62,7 @@
     </div>
     <div id="ingredientGroups"></div>
     <div id="noSearchResults" class="no-results" hidden>
-      <p class="big">🔍</p>
+      <p class="big" aria-hidden="true"><svg class="svg-icon" style="width:34px;height:34px;margin:0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></p>
       <p><strong>Ye nahi mila.</strong> Naam thoda aur try karo — jaise “tamatar” ki jagah “tomato”, “dahi” ki jagah “curd”.</p>
       <button type="button" id="noResultsClearBtn" class="clear-btn">Search saaf karke sab dikhao</button>
     </div>
@@ -71,7 +75,7 @@
   <!-- Pantry assumed ON -->
   <section class="panel pantry-panel" aria-labelledby="pantryHeading" id="kitchenPanel">
     <details id="pantryDetails">
-      <summary id="pantryHeading">🧂 Spices &amp; bottled sauces — ye hamesha ON hai</summary>
+      <summary id="pantryHeading">Spices &amp; bottled sauces — ye hamesha ON hai</summary>
       <p class="hint">Dabba khaali ho toh usko OFF kar do, hum yaad rakhenge. Dobara ON karna mat bhoolna jab naya le aao.</p>
       <div id="pantryList" class="pantry-grid"></div>
     </details>
@@ -89,13 +93,13 @@
   </section>
 
   <section id="favSection" class="panel" aria-labelledby="favHeading" hidden>
-    <h2 id="favHeading" class="step-title">❤️ Tumhari favourites</h2>
+    <h2 id="favHeading" class="step-title">Tumhari favourites</h2>
     <div id="favList"></div>
   </section>
 
   <section id="favEmpty" class="panel fav-empty" aria-labelledby="favEmptyHeading">
-    <h2 id="favEmptyHeading" class="step-title">❤️ Favourites</h2>
-    <p class="hint" style="margin:0">Koi recipe pasand aaye toh uske upar wala ❤️ dabao — woh yahan save ho jayegi, kal dhundna nahi padega.</p>
+    <h2 id="favEmptyHeading" class="step-title">Favourites</h2>
+    <p class="hint" style="margin:0">Koi recipe pasand aaye toh uske upar wala heart (dil) dabao — woh yahan save ho jayegi, kal dhundna nahi padega.</p>
   </section>
 
   <footer class="foot">
@@ -108,7 +112,7 @@
 <div id="infoOverlay" class="sheet-overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="sheet-head">
-      <h2 id="infoTitle">ⓘ Kaise chalega?</h2>
+      <h2 id="infoTitle">Kaise chalega?</h2>
       <button type="button" id="infoClose" class="sheet-close" aria-label="Info band karo">✕</button>
     </div>
     <div class="sheet-body">
@@ -133,13 +137,13 @@
 <!-- Bottom tab bar (app feel, thumb zone) -->
 <nav class="tabbar" aria-label="App sections">
   <button type="button" class="tab-btn is-active" data-target="top" aria-current="true">
-    <span class="tab-icon" aria-hidden="true">🍲</span><span>Aaj Kya</span>
+    <svg class="svg-icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><path d="M4.5 12a7.5 7.5 0 0 0 15 0"/><path d="M8 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M12 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M16 8.5c0-1.3 1.1-1.5 1.1-2.8"/></svg><span>Aaj Kya</span>
   </button>
   <button type="button" class="tab-btn" data-target="kitchenPanel">
-    <span class="tab-icon" aria-hidden="true">🧂</span><span>Kitchen</span>
+    <svg class="svg-icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><path d="M8 3v2.5L7.2 7v12a2 2 0 0 0 2 2h5.6a2 2 0 0 0 2-2V7L16 5.5V3"/><path d="M7.2 13h9.6"/></svg><span>Kitchen</span>
   </button>
   <button type="button" class="tab-btn" data-target="favSection">
-    <span class="tab-icon" aria-hidden="true">❤️</span><span>Favourites</span>
+    <svg class="svg-icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg><span>Favourites</span>
   </button>
 </nav>
 
