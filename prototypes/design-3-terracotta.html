@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 3 — Terracotta Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,700;1,9..144,560&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --clay: #bc5633; --clay-dark: #7c2d12; --leaf: #4d7c4a; --cream: #faf1e3; --ink: #3d2b1f; }
+  body { font-family: "Manrope", sans-serif; background: var(--cream); color: var(--ink); }
+  .screen { max-width: 430px; margin: 0 auto; min-height: 100dvh; padding: 22px 22px 34px; }
+  .masthead { text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 14px; position: relative; }
+  .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; border-bottom: 0.75px solid var(--ink); }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.3em; color: var(--clay); margin-bottom: 8px; }
+  h1 { font-family: "Fraunces", serif; font-size: 38px; font-weight: 700; line-height: 1.05; color: var(--clay-dark); }
+  h1 em { font-style: italic; font-weight: 560; }
+  .sub { margin-top: 8px; font-size: 13.5px; letter-spacing: 0.18em; font-weight: 700; color: #8a6a4e; }
+  .gym { margin-top: 12px; text-align: center; font-size: 13.5px; background: #eef3e4; border: 1px solid var(--leaf); color: #33502f; padding: 8px 12px; border-radius: 999px; }
+  .diet { display: flex; gap: 8px; margin: 20px 0 6px; }
+  .diet span { flex: 1; text-align: center; padding: 11px 0; border-radius: 999px; font-weight: 800; font-size: 15.5px; background: #fff; border: 1.5px solid #e3cdb0; color: var(--ink); }
+  .diet span.on { background: var(--clay); border-color: var(--clay); color: #fff8ec; box-shadow: 0 6px 16px rgba(188, 86, 51, 0.35); }
+  .diet span.on.green { background: var(--leaf); border-color: var(--leaf); box-shadow: 0 6px 16px rgba(77, 124, 74, 0.35); }
+  h2 { font-family: "Fraunces", serif; font-size: 23px; font-weight: 700; color: var(--clay-dark); margin: 24px 0 12px; }
+  h2 em { font-style: italic; font-weight: 560; color: var(--clay); }
+  .search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #e3cdb0; border-radius: 999px; padding: 0 18px; height: 52px; box-shadow: 0 4px 14px rgba(124, 45, 18, 0.08); }
+  .search svg { width: 19px; height: 19px; color: var(--clay); flex: 0 0 auto; }
+  .search input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; width: 100%; color: var(--ink); }
+  .search input::placeholder { color: #a98a68; }
+  .group-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.22em; color: #9a7a56; margin: 18px 0 9px; text-transform: uppercase; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: #fff; border: 1.5px solid #ecd9bd; border-radius: 999px; padding: 9px 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .chip small { color: #9a7a56; font-size: 12px; margin-left: 4px; }
+  .chip.on { background: #f7e3d0; border-color: var(--clay); color: var(--clay-dark); font-weight: 800; }
+  .chip.on::after { content: " ✓"; color: var(--clay); }
+  .tray { margin-top: 16px; font-size: 14.5px; color: #7c5c3e; border-top: 1px dashed #d9bd93; padding-top: 12px; }
+  .tray b { color: var(--clay-dark); }
+  .cta { margin-top: 18px; background: var(--clay); color: #fff8ec; text-align: center; font-weight: 800; font-size: 17.5px; padding: 16px 0; border-radius: 999px; box-shadow: 0 10px 22px rgba(188, 86, 51, 0.35); }
+  .card { margin-top: 26px; background: #fffdf7; border: 1.5px solid #ecd9bd; border-top: 4px solid var(--clay); border-radius: 6px; padding: 20px 20px 18px; box-shadow: 0 10px 26px rgba(124, 45, 18, 0.10); }
+  .card .rk { font-size: 11px; font-weight: 800; letter-spacing: 0.24em; color: var(--clay); margin-bottom: 8px; }
+  .card h3 { font-family: "Fraunces", serif; font-size: 29px; font-weight: 700; color: var(--clay-dark); }
+  .card h3 em { font-style: italic; font-weight: 560; }
+  .card .sub2 { color: #8a6a4e; font-size: 15px; margin-top: 3px; }
+  .meta { display: flex; gap: 16px; margin-top: 13px; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--leaf); }
+  .steps { margin-top: 13px; font-size: 15.5px; line-height: 1.65; color: #5d4630; border-top: 1px solid #f0e2c8; padding-top: 13px; }
+  .steps b { color: var(--clay-dark); font-family: "Fraunces", serif; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="masthead">
+    <p class="kicker">THE FIVE-MINUTE KITCHEN</p>
+    <h1>Aaj Kya <em>Banau?</em></h1>
+    <p class="sub">NO-COOK · TASTY INDIAN · GHAR KA KHANA</p>
+  </div>
+  <p class="gym"><strong>Gym wala din hai</strong> — sirf 5-min wale naam dikhenge.</p>
+
+  <div class="diet"><span class="on green">Veg</span><span>Egg</span><span>Non-Veg</span></div>
+
+  <h2>Ghar mein <em>kya hai?</em></h2>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input placeholder="Search karo — tamatar, dahi, anda…">
+  </div>
+  <p class="group-label">Sabzi &amp; Fresh</p>
+  <div class="chips">
+    <span class="chip on">Pyaz<small>Onion</small></span>
+    <span class="chip on">Tamatar<small>Tomato</small></span>
+    <span class="chip">Kheera<small>Cucumber</small></span>
+    <span class="chip">Aloo (boiled)<small>Potato</small></span>
+    <span class="chip">Nimbu<small>Lemon</small></span>
+  </div>
+  <p class="group-label">Dahi &amp; Protein</p>
+  <div class="chips">
+    <span class="chip on">Dahi<small>Curd</small></span>
+    <span class="chip on">Chana (boiled)<small>Chickpeas</small></span>
+    <span class="chip">Sprouts</span>
+  </div>
+  <p class="tray"><b>Select hai:</b> Pyaz, Tamatar, Dahi, Chana (boiled) &nbsp;·&nbsp; spices sab ON hain</p>
+
+  <div class="cta">Aaj Kya Banau? ↓</div>
+
+  <article class="card">
+    <p class="rk">ABHI BANAO — SAB HAI TUMHARE PAAS</p>
+    <h3>Chana <em>Chaat</em></h3>
+    <p class="sub2">Protein wala, pet bharne wala</p>
+    <div class="meta"><span>5 MIN</span><span>NO-COOK</span><span>VEG</span><span>2 LOG</span></div>
+    <p class="steps"><b>1.</b> Boiled chana mein pyaz-tamatar milao. <b>2.</b> Chaat masala, bhuna jeera, namak aur nimbu daalo. <b>3.</b> Toss karo — dhaniya upar se, khaao turant.</p>
+  </article>
+</main>
+</body>
+</html>

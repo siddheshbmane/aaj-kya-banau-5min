@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 1 — Dhaba Menu Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Karla", sans-serif; background: #241a12; color: #3a2415; }
+  .screen { max-width: 430px; margin: 0 auto; min-height: 100dvh; background: #f6ecd4; background-image: radial-gradient(#e7d6ae 1.2px, transparent 1.2px); background-size: 18px 18px; padding: 14px 18px 30px; border-top: 10px solid #b33925; }
+  .topline { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: 0.22em; color: #8f6b3d; border-bottom: 2px solid #b33925; padding-bottom: 8px; }
+  h1 { font-family: "Bebas Neue", sans-serif; font-size: 46px; letter-spacing: 2px; text-align: center; color: #93301e; margin: 14px 0 0; line-height: 1; }
+  .tag { text-align: center; font-weight: 800; letter-spacing: 0.28em; font-size: 12px; color: #6d5426; margin: 4px 0 16px; }
+  .diet { display: flex; gap: 10px; margin-bottom: 18px; }
+  .diet span { flex: 1; text-align: center; font-family: "Bebas Neue"; font-size: 19px; letter-spacing: 1.5px; padding: 8px 0 5px; border: 2.5px dashed #8f6b3d; color: #6d5426; background: transparent; }
+  .diet span.on { border: 2.5px solid #93301e; color: #93301e; transform: rotate(-1.2deg); background: #fbe9bf; }
+  .search { display: flex; align-items: center; gap: 8px; border-bottom: 3px dotted #93301e; padding: 8px 2px; margin-bottom: 6px; }
+  .search svg { width: 20px; height: 20px; color: #93301e; flex: 0 0 auto; }
+  .search input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 18px; font-weight: 700; color: #3a2415; width: 100%; }
+  .search input::placeholder { color: #a8895a; }
+  h2 { font-family: "Bebas Neue"; font-size: 24px; letter-spacing: 1.5px; color: #93301e; margin: 16px 0 8px; }
+  .row { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; font-size: 17px; font-weight: 700; }
+  .row .dots { flex: 1; border-bottom: 2px dotted #b3924e; transform: translateY(-4px); }
+  .row .sub { font-size: 13px; font-weight: 600; color: #8f6b3d; }
+  .box { width: 22px; height: 22px; border: 2.5px solid #93301e; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #93301e; font-size: 16px; transform: translateY(3px); }
+  .row.on .box { background: #93301e; color: #f6ecd4; }
+  .row.on { color: #93301e; }
+  .cta { margin: 20px 0 18px; background: #93301e; color: #fbe9bf; font-family: "Bebas Neue"; font-size: 26px; letter-spacing: 2px; text-align: center; padding: 12px 0 9px; border: 3px double #f6ecd4; outline: 3px solid #93301e; }
+  .ticket { background: #fff9e8; border: 2.5px dashed #93301e; padding: 16px 18px; position: relative; }
+  .ticket h3 { font-family: "Bebas Neue"; font-size: 32px; letter-spacing: 1px; color: #3a2415; }
+  .ticket p { font-size: 15px; color: #6d5426; margin-top: 2px; }
+  .stamp { position: absolute; top: 12px; right: 12px; transform: rotate(8deg); border: 2.5px solid #1e7a4c; color: #1e7a4c; font-family: "Bebas Neue"; letter-spacing: 1px; padding: 3px 8px 1px; font-size: 16px; }
+  .meta { display: flex; gap: 14px; margin-top: 12px; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; color: #93301e; }
+  .steps { margin-top: 10px; font-size: 15px; line-height: 1.55; color: #4a3421; }
+  .note { text-align: center; margin-top: 14px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; color: #8f6b3d; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="topline"><span>EST. GHAR SE</span><span>NO-COOK KITCHEN</span><span>★ ★ ★</span></div>
+  <h1>AAJ KYA BANAU?</h1>
+  <p class="tag">PAANCH MINUTE · BINA AAG · FULL SWAAD</p>
+
+  <div class="diet"><span class="on">Veg</span><span>Egg</span><span>Non-Veg</span></div>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input placeholder="Dhoondo: tamatar, dahi, anda…">
+  </div>
+
+  <h2>Ghar Mein Kya Hai?</h2>
+  <div class="row on"><span>Pyaz</span><span class="sub">Onion</span><span class="dots"></span><span class="box">✓</span></div>
+  <div class="row on"><span>Tamatar</span><span class="sub">Tomato</span><span class="dots"></span><span class="box">✓</span></div>
+  <div class="row"><span>Kheera</span><span class="sub">Cucumber</span><span class="dots"></span><span class="box"></span></div>
+  <div class="row on"><span>Dahi</span><span class="sub">Curd</span><span class="dots"></span><span class="box">✓</span></div>
+  <div class="row on"><span>Chana (boiled)</span><span class="sub">Chickpeas</span><span class="dots"></span><span class="box">✓</span></div>
+  <div class="row"><span>Nimbu</span><span class="sub">Lemon</span><span class="dots"></span><span class="box"></span></div>
+
+  <div class="cta">Aaj Ka Order ↓</div>
+
+  <div class="ticket">
+    <div class="stamp">5 MIN</div>
+    <h3>Chana Chaat</h3>
+    <p>Protein wala, pet bharne wala</p>
+    <div class="meta"><span>5 MIN</span><span>NO-COOK</span><span>VEG</span><span>2 LOG</span></div>
+    <p class="steps">Boiled chana mein pyaz-tamatar milao. Chaat masala, bhuna jeera, namak, nimbu — toss karo aur khao.</p>
+  </div>
+  <p class="note">SPICES SAB ON HAIN · SIRF TAP KARO</p>
+</main>
+</body>
+</html>

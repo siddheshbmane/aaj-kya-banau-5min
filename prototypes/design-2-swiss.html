@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 2 — Swiss Minimal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Inter", sans-serif; background: #fff; color: #111; -webkit-font-smoothing: antialiased; }
+  .screen { max-width: 430px; margin: 0 auto; min-height: 100dvh; padding: 20px 20px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 3px solid #111; }
+  .top .kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; color: #555; margin-bottom: 6px; }
+  h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.05; }
+  .top .acts { display: flex; gap: 8px; }
+  .sq { width: 40px; height: 40px; border: 1.5px solid #111; border-radius: 4px; background: #fff; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono"; font-weight: 600; font-size: 15px; }
+  .sq svg { width: 18px; height: 18px; }
+  .gym { font-family: "JetBrains Mono"; font-size: 12px; padding: 8px 0; border-bottom: 1px solid #ddd; color: #333; }
+  .step-head { display: flex; align-items: baseline; gap: 12px; margin: 22px 0 12px; }
+  .step-head .no { font-family: "JetBrains Mono"; font-size: 12px; border: 1.5px solid #111; padding: 2px 7px; border-radius: 3px; }
+  .step-head h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .step-head .rule { flex: 1; border-top: 1.5px solid #111; transform: translateY(-4px); }
+  .diet { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1.5px solid #111; border-radius: 6px; overflow: hidden; }
+  .diet span { text-align: center; padding: 13px 0; font-weight: 600; font-size: 16px; border-right: 1.5px solid #111; background: #fff; }
+  .diet span:last-child { border-right: 0; }
+  .diet span.on { background: #111; color: #fff; }
+  .search { display: flex; align-items: center; gap: 10px; border: 1.5px solid #111; border-radius: 6px; padding: 0 14px; height: 50px; margin-bottom: 4px; }
+  .search svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .search input { border: 0; outline: 0; width: 100%; font: inherit; font-size: 16px; }
+  .search input::placeholder { font-family: "JetBrains Mono"; font-size: 12.5px; letter-spacing: 0.04em; color: #777; text-transform: uppercase; }
+  .group-label { font-family: "JetBrains Mono"; font-size: 11px; letter-spacing: 0.16em; color: #555; margin: 18px 0 9px; text-transform: uppercase; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1.5px solid #111; border-radius: 5px; padding: 9px 13px; font-size: 15px; font-weight: 500; background: #fff; }
+  .chip small { color: #666; font-size: 12px; margin-left: 5px; }
+  .chip.on { background: #111; color: #fff; }
+  .chip.on small { color: #bbb; }
+  .chip.on::after { content: " ✓"; font-weight: 700; }
+  .sel { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 14px; }
+  .sel b { font-family: "JetBrains Mono"; font-size: 12px; letter-spacing: 0.06em; }
+  .sel .clear { font-family: "JetBrains Mono"; font-size: 12px; text-decoration: underline; }
+  .cta { margin-top: 18px; background: #d92f1c; color: #fff; text-align: center; font-weight: 700; font-size: 17px; padding: 16px 0; border-radius: 6px; letter-spacing: -0.2px; }
+  .result { margin-top: 26px; border-top: 3px solid #111; padding-top: 16px; }
+  .result .rk { font-family: "JetBrains Mono"; font-size: 11px; letter-spacing: 0.16em; color: #555; margin-bottom: 8px; }
+  .result h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.6px; }
+  .result .sub { color: #555; font-size: 15px; margin-top: 2px; }
+  .meta { font-family: "JetBrains Mono"; font-size: 12px; margin-top: 12px; display: flex; gap: 0; border: 1.5px solid #111; border-radius: 5px; overflow: hidden; width: fit-content; }
+  .meta span { padding: 6px 12px; border-right: 1.5px solid #111; }
+  .meta span:last-child { border-right: 0; }
+  .meta .veg { background: #111; color: #fff; }
+  .steps { margin-top: 14px; font-size: 15px; line-height: 1.6; color: #222; }
+  .steps b { font-family: "JetBrains Mono"; font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="top">
+    <div><p class="kicker">RECIPE FINDER — 5 MIN / NO-COOK</p><h1>Aaj Kya Banau?</h1></div>
+    <div class="acts">
+      <span class="sq" aria-hidden="true">i</span>
+      <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></span>
+    </div>
+  </div>
+  <p class="gym">GYM DAY — ONLY ≤5 MIN RESULTS SHOWN</p>
+
+  <div class="step-head"><span class="no">01</span><h2>Veg, egg ya non-veg?</h2><span class="rule"></span></div>
+  <div class="diet"><span class="on">Veg</span><span>Egg</span><span>Non-Veg</span></div>
+
+  <div class="step-head"><span class="no">02</span><h2>Ghar mein kya hai?</h2><span class="rule"></span></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input placeholder="SEARCH: TAMATAR, DAHI, ANDA…">
+  </div>
+  <p class="group-label">Sabzi / Fresh</p>
+  <div class="chips">
+    <span class="chip on">Pyaz<small>Onion</small></span>
+    <span class="chip on">Tamatar<small>Tomato</small></span>
+    <span class="chip">Kheera<small>Cucumber</small></span>
+    <span class="chip">Aloo (boiled)<small>Potato</small></span>
+    <span class="chip">Nimbu<small>Lemon</small></span>
+  </div>
+  <p class="group-label">Dahi / Protein</p>
+  <div class="chips">
+    <span class="chip on">Dahi<small>Curd</small></span>
+    <span class="chip on">Chana (boiled)<small>Chickpeas</small></span>
+    <span class="chip">Sprouts</span>
+    <span class="chip">Paneer</span>
+  </div>
+  <div class="sel"><span><b>04 SELECTED</b> — Pyaz, Tamatar, Dahi, Chana</span><span class="clear">CLEAR</span></div>
+
+  <div class="cta">Aaj Kya Banau? ↓</div>
+
+  <div class="result">
+    <p class="rk">03 — AAJ KE LIYE BEST</p>
+    <h3>Chana Chaat</h3>
+    <p class="sub">Protein wala, pet bharne wala</p>
+    <div class="meta"><span>5 MIN</span><span>NO-COOK</span><span class="veg">VEG</span><span>2 LOG</span></div>
+    <p class="steps"><b>01</b> Chana mein pyaz-tamatar milao. <b>02</b> Chaat masala, bhuna jeera, namak, nimbu daalo. <b>03</b> Toss karo, dhaniya upar se.</p>
+  </div>
+</main>
+</body>
+</html>

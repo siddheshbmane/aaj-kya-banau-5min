@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 5 — Midnight Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,560;1,9..144,650&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --bg: #16110e; --surface: #211812; --line: #40301f; --cream: #f3e9d7; --muted: #b49b7c; --amber: #e8a317; --green: #5cb87a; --red: #e05a41; }
+  body { font-family: "Sora", sans-serif; background: var(--bg); color: var(--cream); }
+  .screen { max-width: 430px; margin: 0 auto; min-height: 100dvh; padding: 18px 18px 34px; background: radial-gradient(ellipse 90% 340px at 50% -60px, rgba(232, 163, 23, 0.16), transparent 70%), var(--bg); }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--amber); color: #241505; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; box-shadow: 0 0 24px rgba(232, 163, 23, 0.35); }
+  .logo svg { width: 24px; height: 24px; }
+  .top h1 { font-family: "Fraunces", serif; font-style: italic; font-size: 24px; font-weight: 650; flex: 1; }
+  .top .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .ic { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--cream); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 700; }
+  .ic svg { width: 19px; height: 19px; }
+  .gym { margin-top: 16px; border: 1px solid #2f4a38; background: rgba(92, 184, 122, 0.10); color: #a8d5b5; border-radius: 14px; padding: 10px 14px; font-size: 13.5px; }
+  .diet { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 6px; }
+  .diet span { text-align: center; padding: 11px 0; border-radius: 11px; font-weight: 600; font-size: 15px; color: var(--muted); }
+  .diet span.on { background: #23402c; color: #bfe6cc; box-shadow: inset 0 0 0 1px #3a6b4a; }
+  .diet span.on.egg { background: var(--amber); color: #241505; box-shadow: none; font-weight: 700; }
+  .diet span.on.meat { background: #5a2318; color: #ffc9b8; box-shadow: inset 0 0 0 1px #8a3a28; }
+  h2 { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; margin: 24px 0 12px; }
+  h2 em { font-style: italic; color: var(--amber); }
+  .search { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 0 16px; height: 52px; }
+  .search:focus-within { border-color: var(--amber); }
+  .search svg { width: 19px; height: 19px; color: var(--amber); flex: 0 0 auto; }
+  .search input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--cream); width: 100%; }
+  .search input::placeholder { color: #8a7457; }
+  .gl { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; color: var(--muted); margin: 19px 0 10px; text-transform: uppercase; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 15px; font-size: 15px; font-weight: 500; color: var(--cream); }
+  .chip small { color: var(--muted); font-size: 12px; margin-left: 5px; }
+  .chip.on { border-color: var(--amber); background: #332412; color: #ffd98a; font-weight: 600; }
+  .chip.on small { color: #c9a45e; }
+  .chip.on::after { content: " ✓"; color: var(--amber); }
+  .tray { margin-top: 16px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+  .tray b { color: var(--amber); }
+  .cta { margin-top: 18px; background: var(--amber); color: #241505; text-align: center; font-weight: 700; font-size: 17px; padding: 16px 0; border-radius: 16px; box-shadow: 0 10px 28px rgba(232, 163, 23, 0.30); }
+  .card { margin-top: 24px; background: var(--surface); border: 1.5px solid var(--line); border-left: 4px solid var(--green); border-radius: 18px; padding: 20px 18px 18px; }
+  .card .rk { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--amber); margin-bottom: 8px; }
+  .card h3 { font-family: "Fraunces", serif; font-style: italic; font-size: 28px; font-weight: 650; }
+  .card .sub2 { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+  .badges span { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; color: var(--muted); }
+  .badges .veg { border-color: #3a6b4a; color: #9fd8ae; background: rgba(92, 184, 122, 0.12); }
+  .steps { margin-top: 13px; font-size: 15px; line-height: 1.65; color: #d9c9ae; border-top: 1px solid var(--line); padding-top: 13px; }
+  .steps b { color: var(--amber); font-family: "Fraunces", serif; font-style: italic; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="top">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h18"/><path d="M4.5 12a7.5 7.5 0 0 0 15 0"/><path d="M8 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M12 8.5c0-1.3 1.1-1.5 1.1-2.8"/><path d="M16 8.5c0-1.3 1.1-1.5 1.1-2.8"/></svg></span>
+    <div style="flex:1"><h1>Aaj Kya Banau?</h1><p class="sub">5-min · no-cook · tasty Indian</p></div>
+    <span class="ic" aria-hidden="true">i</span>
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></span>
+  </div>
+  <p class="gym"><strong>Gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain. Aaram se dekho.</p>
+
+  <div class="diet"><span class="on">Veg</span><span>Egg</span><span>Non-Veg</span></div>
+
+  <h2>Ghar mein <em>kya hai?</em></h2>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input placeholder="Search karo — tamatar, dahi, anda…">
+  </div>
+  <p class="gl">Sabzi &amp; Fresh</p>
+  <div class="chips">
+    <span class="chip on">Pyaz<small>Onion</small></span>
+    <span class="chip on">Tamatar<small>Tomato</small></span>
+    <span class="chip">Kheera<small>Cucumber</small></span>
+    <span class="chip">Aloo (boiled)<small>Potato</small></span>
+    <span class="chip">Nimbu<small>Lemon</small></span>
+  </div>
+  <p class="gl">Dahi &amp; Protein</p>
+  <div class="chips">
+    <span class="chip on">Dahi<small>Curd</small></span>
+    <span class="chip on">Chana (boiled)<small>Chickpeas</small></span>
+    <span class="chip">Sprouts</span>
+  </div>
+  <p class="tray"><b>Select hai:</b> Pyaz, Tamatar, Dahi, Chana (boiled) · spices sab ON hain</p>
+
+  <div class="cta">Aaj Kya Banau? ↓</div>
+
+  <article class="card">
+    <p class="rk">ABHI BANAO — SAB HAI TUMHARE PAAS</p>
+    <h3>Chana Chaat</h3>
+    <p class="sub2">Protein wala, pet bharne wala</p>
+    <div class="badges"><span>5 MIN</span><span>NO-COOK</span><span class="veg">VEG</span><span>2 LOG</span></div>
+    <p class="steps"><b>1.</b> Boiled chana mein pyaz-tamatar milao. <b>2.</b> Chaat masala, bhuna jeera, namak, nimbu. <b>3.</b> Toss karo — dhaniya upar se.</p>
+  </article>
+</main>
+</body>
+</html>
