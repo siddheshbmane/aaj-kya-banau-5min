@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#bc3324">
+<meta name="description" content="5-minute no-cook tasty Indian recipes from what is already in your kitchen. Spices & sauces assumed ON.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aaj Kya Banau?">
+<title>Aaj Kya Banau? — 5-Min Wala</title>
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap" id="top">
+
+  <!-- App bar -->
+  <header class="appbar">
+    <div class="appbar-logo" aria-hidden="true">🍲</div>
+    <div class="appbar-text">
+      <h1>Aaj Kya Banau?</h1>
+      <p>5-min wala · No-cook · Tasty Indian</p>
+    </div>
+    <button type="button" class="appbar-fav" id="appbarFav" aria-label="Favourites dekho">❤️</button>
+  </header>
+
+  <p class="hero-sub">Ghar mein jo hai, tap karo. Spices aur bottled sauces ki tension nahi — wo <strong>ON</strong> hain. Hum tumhe aaj ke <strong>3 best</strong> naam denge, list bhar ke nahi.</p>
+  <p id="gymBanner" class="gym-banner" hidden>🏋️ <strong>Aaj gym wala din hai</strong> — sirf 5-min / no-cook wale dikha rahe hain. Tension-free.</p>
+
+  <!-- Step 1: diet -->
+  <section aria-labelledby="dietHeading" class="panel" id="dietPanel">
+    <h2 id="dietHeading" class="step-title"><span class="step-no">1</span> Aaj veg hai ya non-veg?</h2>
+    <div class="diet-row" role="group" aria-label="Veg, egg ya non-veg chuno">
+      <button type="button" class="diet-btn" data-diet="veg" aria-pressed="true">🟢 Veg</button>
+      <button type="button" class="diet-btn" data-diet="egg" aria-pressed="false">🥚 Egg</button>
+      <button type="button" class="diet-btn" data-diet="nonveg" aria-pressed="false">🍗 Non-Veg</button>
+    </div>
+    <p class="hint">Egg mode mein veg bhi dikhega. Non-veg mein sirf pehle se paka hua chicken (leftover) use hota hai — kachcha meat 5-min no-cook nahi hota.</p>
+  </section>
+
+  <!-- Step 2: ingredients -->
+  <section aria-labelledby="ingHeading" class="panel" id="ingredientsPanel">
+    <h2 id="ingHeading" class="step-title"><span class="step-no">2</span> Ghar mein abhi kya hai?</h2>
+    <p class="hint">Jo hai, usi par tap karo. Boiled / leftover hai toh wahi tap karo (jaise “Chana (boiled)”, “Anda (boiled)”).</p>
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="ingSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Search karo — tamatar, onion, dahi, anda…"
+             aria-label="Kitchen mein kya hai search karo, jaise tamatar, onion, dahi ya anda">
+      <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Search saaf karo" hidden>✕</button>
+    </div>
+    <p id="searchStatus" class="search-status" role="status" hidden></p>
+    <div id="selectedTray" class="selected-tray" hidden>
+      <span class="tray-label">Select hai:</span>
+      <span id="selectedTrayChips" class="tray-chips"></span>
+    </div>
+    <div id="ingredientGroups"></div>
+    <div id="noSearchResults" class="no-results" hidden>
+      <p class="big">🔍</p>
+      <p><strong>Ye nahi mila.</strong> Naam thoda aur try karo — jaise “tamatar” ki jagah “tomato”, “dahi” ki jagah “curd”.</p>
+      <button type="button" id="noResultsClearBtn" class="clear-btn">Search saaf karke sab dikhao</button>
+    </div>
+    <div class="sel-bar">
+      <span id="selCount" role="status">Abhi kuch select nahi kiya</span>
+      <button type="button" id="clearBtn" class="clear-btn">Saaf karo ✕</button>
+    </div>
+  </section>
+
+  <!-- Pantry assumed ON -->
+  <section class="panel pantry-panel" aria-labelledby="pantryHeading" id="kitchenPanel">
+    <details id="pantryDetails">
+      <summary id="pantryHeading">🧂 Spices &amp; bottled sauces — ye hamesha ON hai</summary>
+      <p class="hint">Dabba khaali ho toh usko OFF kar do, hum yaad rakhenge. Dobara ON karna mat bhoolna jab naya le aao.</p>
+      <div id="pantryList" class="pantry-grid"></div>
+    </details>
+  </section>
+
+  <div class="cta-wrap">
+    <button type="button" id="findBtn" class="cta-btn">Aaj Kya Banau? ↓</button>
+  </div>
+
+  <!-- Results -->
+  <section aria-labelledby="resultsHeading" class="panel results-panel" id="resultsPanel">
+    <h2 id="resultsHeading" class="step-title"><span class="step-no">3</span> Aaj ke liye best</h2>
+    <p id="madeMsg" class="made-msg" role="status" hidden></p>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section id="favSection" class="panel" aria-labelledby="favHeading" hidden>
+    <h2 id="favHeading" class="step-title">❤️ Tumhari favourites</h2>
+    <div id="favList"></div>
+  </section>
+
+  <section id="favEmpty" class="panel fav-empty" aria-labelledby="favEmptyHeading">
+    <h2 id="favEmptyHeading" class="step-title">❤️ Favourites</h2>
+    <p class="hint" style="margin:0">Koi recipe pasand aaye toh uske upar wala ❤️ dabao — woh yahan save ho jayegi, kal dhundna nahi padega.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Sirf tumhare phone mein save hota hai — koi account, koi login nahi. Kal wahi sabzi bachi ho toh “Saaf karo” karke nayi tap kar lena.</p>
+    <p class="foot-small">Recipes: bina aag / 5-min assembly wali Indian chaat-style dishes. “Boiled / leftover” likha hai toh wahi use karo.</p>
+  </footer>
+
+</main>
+
+<!-- Bottom tab bar (app feel, thumb zone) -->
+<nav class="tabbar" aria-label="App sections">
+  <button type="button" class="tab-btn is-active" data-target="top" aria-current="true">
+    <span class="tab-icon" aria-hidden="true">🍲</span><span>Aaj Kya</span>
+  </button>
+  <button type="button" class="tab-btn" data-target="kitchenPanel">
+    <span class="tab-icon" aria-hidden="true">🧂</span><span>Kitchen</span>
+  </button>
+  <button type="button" class="tab-btn" data-target="favSection">
+    <span class="tab-icon" aria-hidden="true">❤️</span><span>Favourites</span>
+  </button>
+</nav>
+
+<script src="recipes.js"></script>
+<script src="matcher.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

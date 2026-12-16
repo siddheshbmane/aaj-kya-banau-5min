@@ -1,0 +1,13 @@
+{
+  "name": "Aaj Kya Banau? — 5-Min Wala",
+  "short_name": "Aaj Kya Banau?",
+  "description": "5-minute no-cook tasty Indian recipes from what is in your kitchen. Spices & sauces assumed ON.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fff7ea",
+  "theme_color": "#bc3324",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
